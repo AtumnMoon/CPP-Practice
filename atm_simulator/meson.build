@@ -202,10 +202,12 @@ add_project_link_arguments(link_args, language: 'cpp')
 # ---------------------------------------------------------------------------
 sources = files(
   'src/main.cpp',
-  'src/login.cpp',
   'src/data/money.cpp',
+  # 'src/logic/bank.cpp',  # add once logic/ is implemented
+  'src/ui/login.cpp',
+  'src/ui/menu.cpp',
+  'src/ui/receipt.cpp',
   'src/util/io.cpp',
-  # TODO (WIP): 'src/ui/...' once files exist
 )
 
 inc = include_directories('src')

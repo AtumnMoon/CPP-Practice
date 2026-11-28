@@ -13,4 +13,6 @@ struct Account {
   std::string password;
 };
 
+auto GenerateAccountID() -> std::uint32_t;
+
 #endif
