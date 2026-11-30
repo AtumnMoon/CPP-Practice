@@ -43,4 +43,27 @@ For Python
 
 ## Python
 
-Pending. No tasks yet.
+Pending. No practice activity yet.
+
+## Running Projects
+
+This repository uses `just` tasks runner.
+
+From the root directory, list all available project modules:
+
+```sh
+just
+```
+
+To list or run task for a specific project from the root, prefix the command with the project's alias (e.g., `atm_sim` for `atm_simulator`):
+
+```sh
+# List recipes inside a project (e.g., atm_simulator/)
+just --list atm_sim
+
+# Run a project recipe from the root
+just atm_sim build
+```
+
+> **Note:** If you open a project subfolder directly in your editor or terminal (e.g., `cd atm_simulator`), you can omit the prefix and run commands directly (`just build`).
+
