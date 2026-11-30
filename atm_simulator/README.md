@@ -44,4 +44,4 @@ just
 | `just build` | Build in `debug` (default) or `release` mode (e.g., `just build release`). |
 | `just check` | Strict debug compile with warnings as errors and sanitizers enabled. |
 | `just clean` | Delete all build output. |
-| `just default` | List available recipes. |
+| `just list` | List available recipes. |
