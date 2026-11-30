@@ -6,8 +6,8 @@
 set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
 
 # List recipes
-default:
-    @just --list
+list:
+    @just --list --justfile {{justfile()}}
 
 # Delete all build output
 [unix]
@@ -22,6 +22,10 @@ clean:
 build mode="debug" *args:
     meson setup build/{{ if mode == "debug" { "debug" } else if mode == "release" { "release" } else { error("mode must be 'debug' or 'release', got '" + mode + "'") } }} --reconfigure --buildtype={{mode}} {{args}}
     meson compile -C build/{{mode}}
+
+# Build and run the executable
+run mode="debug": (build mode)
+    ./build/{{mode}}/atm_simulator
 
 # Strict debug compile: warnings as errors, sanitizers on
 check:
