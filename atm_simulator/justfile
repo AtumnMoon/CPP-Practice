@@ -1,0 +1,29 @@
+# atm_simulator task runner (Meson only)
+#
+# Extra arguments after the mode go straight to `meson setup`:
+#     just build release -Dnative=true -Dlto=disabled
+
+set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
+
+# List recipes
+default:
+    @just --list
+
+# Delete all build output
+[unix]
+clean:
+    rm -rf build
+
+[windows]
+clean:
+    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue build; exit 0
+
+# Build in `debug` or `release` mode
+build mode="debug" *args:
+    meson setup build/{{ if mode == "debug" { "debug" } else if mode == "release" { "release" } else { error("mode must be 'debug' or 'release', got '" + mode + "'") } }} --reconfigure --buildtype={{mode}} {{args}}
+    meson compile -C build/{{mode}}
+
+# Strict debug compile: warnings as errors, sanitizers on
+check:
+    meson setup build/check --reconfigure --buildtype=debug -Dwerror=true
+    meson compile -C build/check
