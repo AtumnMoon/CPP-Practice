@@ -67,39 +67,7 @@ just atm_sim build
 
 > **Note:** If you open a project subfolder directly in your editor or terminal (e.g., `cd atm_simulator`), you can omit the prefix and run commands directly (`just build`).
 
-## To Join and Contribute
+### To Join and Contribute
 
-### New Contributors
-
-1. **Fork** this repository to your GitHub account.
-2. **Clone** your fork locally:
-   ```sh
-   git clone https://github.com/<your-username>/Practice.git
-   ```
-3. **Create a new branch** to scope your changes:
-   ```sh
-   git checkout -b <branch-name> # It can be any name
-   ```
-4. **Commit** your changes and push the branch to your fork:
-   ```sh
-   git push -u origin <branch-name> # The name you used in checkout
-   ```
-5. **Open a Pull Request** from your branch targeting the `main` branch of this repository.
-
-### Existing Contributors
-
-1. **Switch to `main` and pull the latest changes** from the upstream repository (or click **Sync fork** on GitHub and run `git pull`):
-   ```sh
-   git checkout main
-   git pull https://github.com/AtumnMoon/Practice.git main
-   ```
-2. **Create a new branch** for your changes:
-   ```sh
-   git checkout -b <branch-name>
-   ```
-3. **Commit** your changes and push the branch to your fork:
-   ```sh
-   git push -u origin <branch-name>
-   ```
-4. **Open a Pull Request** from your branch targeting the `main` branch of this repository.
+Read [Contributing Guide](./CONTRIBUTING.md)
 
