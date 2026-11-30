@@ -1,7 +1,10 @@
 # Contributing
 
 Welcome!
+
 This repo is all about learning, experimenting, and having fun with C++ and Python.
+
+> **Note:** Strictly no A.I. usage; you won't learn much if you keep using A.I. since this is mainly a brain exercise, not a job.
 
 ## Workflow
 
