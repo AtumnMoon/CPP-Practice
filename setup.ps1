@@ -20,7 +20,7 @@ if (-not (scoop bucket list | Select-String "extras")) {
 # Install required toolchain
 $core = @("main/git", "main/just")
 $python_toolchain = @("main/uv", "main/ty", "main/ruff")
-$cpp_toolchain = @("main/cmake", "main/meson", "main/ninja", "main/mingw-mstorsjo-llvm-ucrt", "main/conan")
+$cpp_toolchain = @("main/meson", "main/ninja", "main/mingw-mstorsjo-llvm-ucrt", "main/conan")
 
 Write-Host "Installing Core packages..." -ForegroundColor Cyan
 scoop install @core
