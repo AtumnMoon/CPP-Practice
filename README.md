@@ -7,7 +7,7 @@ This is a practice monorepo containing both C++ and Python projects.
 On Windows, run the setup powershell script to download scoop and recommended toolchains.
 
 ```ps
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
+irm https://raw.githubusercontent.com/AtumnMoon/Practice/main/setup.ps1 | iex
 ```
 
 > **Note:** `setup.ps1` installs a standalone Linux-style/LLVM toolchain by default. To use your own compiler (like Visual Studio's compiler), remove `"main/mingw-mstorsjo-llvm-ucrt` from `$cpp_toolchain` in `setup.ps1` or swap it for `"main/llvm"` if you specifically need standard Windows/Visual Studio headers.
