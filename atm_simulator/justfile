@@ -7,7 +7,7 @@ set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
 
 # List recipes
 list:
-    @just --list --justfile {{justfile()}}
+    @just --justfile {{source_file()}} --list
 
 # Delete all build output
 [unix]
