@@ -1,33 +1,56 @@
-# atm_simulator task runner (Meson only)
+# atm_simulator task runner (xmake)
 #
-# Extra arguments after the mode go straight to `meson setup`:
-#     just build release -Dnative=true -Dlto=disabled
+# xmake keeps the mode and options from the last `configure`, so:
+#     just c release --native=y --lto=off    # configure only
+#     just b                                 # build with the saved configuration
+#     just cb release --werror=n             # configure + build
+#     just br                                # build + run
+#
+# Extra arguments after the mode go straight to `xmake f`
+# (see `xmake f --help`, or `xmake f --menu` for an interactive option editor).
+# Cross-compiling works the same way, e.g.:
+#     just cb release -p windows -a x64 --toolchain=...
 
 set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
+
+alias c := configure
+alias b := build
+alias r := run
+alias cb := configure-build
+alias br := build-run
 
 # List recipes
 list:
     @just --justfile {{source_file()}} --list
 
-# Delete all build output
+# Delete all build output and the saved configuration
 [unix]
 clean:
-    rm -rf build
+    rm -rf build .xmake
 
 [windows]
 clean:
-    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue build; exit 0
+    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue build, .xmake; exit 0
 
-# Build in `debug` or `release` mode
-build mode="debug" *args:
-    meson setup build/{{ if mode == "debug" { "debug" } else if mode == "release" { "release" } else { error("mode must be 'debug' or 'release', got '" + mode + "'") } }} --reconfigure --buildtype={{mode}} {{args}}
-    meson compile -C build/{{mode}}
+# Configure only: `debug` or `release`, plus any `xmake f` options. Resets options not given.
+configure mode="debug" *args:
+    xmake f -c -y -m {{ if mode == "debug" { "debug" } else if mode == "release" { "release" } else { error("mode must be 'debug' or 'release', got '" + mode + "'") } }} {{args}}
 
-# Build and run the executable
-run mode="debug": (build mode)
-    ./build/{{mode}}/atm_simulator
+# Build with the saved configuration (unconfigured projects default to debug)
+build:
+    xmake build
 
-# Strict debug compile: warnings as errors, sanitizers on
-check:
-    meson setup build/check --reconfigure --buildtype=debug -Dwerror=true
-    meson compile -C build/check
+# Configure, then build
+configure-build mode="debug" *args: (configure mode args) build
+
+# Run the already-built executable (not for cross builds)
+run:
+    xmake run
+
+# Build, then run
+build-run: build run
+
+# Strict debug build: sanitizers forced on, warnings as errors. Overwrites the saved configuration!
+check *args:
+    xmake f -c -y -m debug --sanitizers=on --extra_warnings=y --werror=y {{args}}
+    xmake build
