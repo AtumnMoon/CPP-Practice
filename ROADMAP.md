@@ -68,13 +68,13 @@ Instead of tackling everything at once, we'll pick up modern habits step-by-step
 - **What we're building:**
   - Part 1 is a reusable C++ library (`libmdcore`) that parses Markdown into structured blocks.
   - Part 2 is a terminal note manager CLI/TUI that links that library to search, preview, and organize notes.
-- **What you'll learn:** Separating reusable library headers (`include/`) from app code (`src/`), Meson library targets, string parsing (`string_view`), and file management (`filesystem`).
+- **What you'll learn:** Separating reusable library headers (`include/`) from app code (`src/`), XMake library targets, string parsing (`string_view`), and file management (`filesystem`).
 - **Goal:** Ship a standalone library with unit tests first, then build a CLI app that depends on it without touching library internals.
 - **Core roles:** Markdown parser library & tests (1 person), CLI/TUI note manager frontend (1 person).
 
 #### C3c · Raylib 2D Arcade Game or Visualizer (min. 2 people)
 - **What we're building:** A classic 2D arcade game (like Snake, Breakout, or Asteroids) or an interactive sorting/pathfinding visualizer using `raylib`.
-- **What you'll learn:** Game loops (update vs. draw), 2D coordinates and collision math, keyboard/mouse input, and integrating an external library with Meson.
+- **What you'll learn:** Game loops (update vs. draw), 2D coordinates and collision math, keyboard/mouse input, and integrating an external library with XMake.
 - **Goal:** A playable window with smooth 60 FPS movement, score tracking, and a start/game-over screen.
 - **Core roles:** Game rules & physics/collision (1 person), Raylib rendering, audio & UI screens (1 person).
 - *Connects to **X2**.*

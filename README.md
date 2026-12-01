@@ -16,8 +16,7 @@ On Unix (macOS/Linux/BSD), download the following packages from your chosen pack
 
 | Tool | Role & Description |
 | :--- | :--- |
-| **`ninja`** | The one that actually runs the compiler. |
-| **`meson`** | The more friendly configuration build system. |
+| **`xmake`** | The modern C and C++ build system. |
 | **`just`** | The task runner to make the experience more friendly. |
 | **`clang` or `gcc`** | The C and C++ compiler toolchain. |
 | **`uv`** | The Python package and project manager that also manages virtual environments. |
@@ -47,7 +46,7 @@ Pending. No practice activity yet.
 
 ## Running Projects
 
-This repository uses `just` tasks runner.
+This repository uses the `just` task runner.
 
 From the root directory, list all available project modules:
 
@@ -55,19 +54,25 @@ From the root directory, list all available project modules:
 just
 ```
 
-To list or run task for a specific project from the root, prefix the command with the project's alias (e.g., `atm_sim` for `atm_simulator`):
+To list or run a task for a specific project from the root, prefix the command with the project's alias (e.g., `atm_sim` for `atm_simulator`):
 
 ```sh
 # List recipes inside a project (e.g., atm_simulator/)
 just --list atm_sim
 
-# Run a project recipe from the root
-just atm_sim build
+# Configure and build a project from the root (debug is the default)
+just atm_sim configure-build
+
+# Build and run it
+just atm_sim build-run
 ```
 
+Every recipe also has a short alias, so `just atm_sim cb release` and `just atm_sim br` work too.
+
 > **Note:** If you open a project subfolder directly in your editor or terminal (e.g., `cd atm_simulator`), you can omit the prefix and run commands directly (`just build`).
+
+> **Note:** C++ projects use `xmake`, which remembers the mode and options from the last `configure`. See each project's README for its recipes and build options.
 
 ### To Join and Contribute
 
 Read [Contributing Guide](./CONTRIBUTING.md)
-
