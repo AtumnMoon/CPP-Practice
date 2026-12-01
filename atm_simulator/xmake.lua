@@ -56,17 +56,8 @@ target("atm_simulator")
     set_kind("binary")
     set_default(true)
 
-    -- Sources are listed explicitly on purpose (no globbing).
-    add_files(
-        "src/main.cpp",
-        "src/data/money.cpp",
-        -- "src/data/account.cpp",  -- add once it compiles
-        -- "src/logic/bank.cpp",    -- add once logic/ is implemented
-        "src/ui/login.cpp",
-        "src/ui/menu.cpp",
-        "src/ui/receipt.cpp",
-        "src/util/io.cpp"
-    )
+    -- Sources are globbed for set and forget.
+    add_files("src/**.cpp", "src/**.cppm", "src/**.ixx", "src/**.mpp")
     add_includedirs("src")
     add_options("sanitizers", "stdlib_checks", "hardening", "lto", "native", "extra_warnings", "werror")
 
