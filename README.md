@@ -2,7 +2,11 @@
 
 This is a practice monorepo containing both C++ and Python projects.
 
+---
+
 ## Project Setup
+
+### Windows
 
 On Windows, run the setup powershell script to download scoop and recommended toolchains.
 
@@ -12,16 +16,33 @@ irm https://raw.githubusercontent.com/AtumnMoon/Practice/main/setup.ps1 | iex
 
 > **Note:** `setup.ps1` installs a standalone Linux-style/LLVM toolchain by default. To use your own compiler (like Visual Studio's compiler), remove `"main/mingw-mstorsjo-llvm-ucrt` from `$cpp_toolchain` in `setup.ps1` or swap it for `"main/llvm"` if you specifically need standard Windows/Visual Studio headers.
 
-On Unix (macOS/Linux/BSD), download the following packages from your chosen package manager.
+### Others
+
+On Unix (macOS/Linux/BSD) or any other OSes, download the following packages from your chosen package manager.
+
+#### General Tools
 
 | Tool | Role & Description |
 | :--- | :--- |
-| **`xmake`** | The modern C and C++ build system. |
+| **`git`** | The version control manager for collaborations. |
 | **`just`** | The task runner to make the experience more friendly. |
+
+#### C++ Toolchain
+
+| Tool | Role & Description |
+| **`xmake`** | The modern C and C++ build system. |
 | **`clang` or `gcc`** | The C and C++ compiler toolchain. |
+
+> **Note:** Must be GCC 14+ or Clang 18+.
+
+#### Python Toolchain
+
+| Tool | Role & Description |
 | **`uv`** | The Python package and project manager that also manages virtual environments. |
 
 > **Note:** Using `python` is fine, but you need to manually set up the environment via `venv` and download packages using `pip` or `pipx`.
+
+#### Other Recommendations
 
 It is also recommended to develop with a language server, linter, and formatter.
 
@@ -36,13 +57,19 @@ For Python
 - `ty` — The modern type checker and language server.
 - `ruff` — The linter and formatter.
 
-## C++
+---
+
+## Projects
+
+### C++
 
 - [ATM Simulator](./atm_simulator)
 
-## Python
+### Python
 
-Pending. No practice activity yet.
+Pending. No practice activity started yet.
+
+---
 
 ## Running Projects
 
@@ -67,11 +94,7 @@ just atm_sim configure-build
 just atm_sim build-run
 ```
 
-Every recipe also has a short alias, so `just atm_sim cb release` and `just atm_sim br` work too.
-
 > **Note:** If you open a project subfolder directly in your editor or terminal (e.g., `cd atm_simulator`), you can omit the prefix and run commands directly (`just build`).
-
-> **Note:** C++ projects use `xmake`, which remembers the mode and options from the last `configure`. See each project's README for its recipes and build options.
 
 ### To Join and Contribute
 

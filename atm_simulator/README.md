@@ -18,15 +18,7 @@ A console system where users can log in with a PIN, check balances, deposit/with
 
 ## Required Packages
 
-Ensure you have the C++ toolchain from the [root setup](../README.md#project-setup) installed:
-
-| Tool | Role & Description |
-| :--- | :--- |
-| **`xmake`** | The modern C and C++ build system. |
-| **`just`** | The task runner to make the experience more friendly. |
-| **`clang` or `gcc`** | The C and C++ compiler toolchain. |
-
-> **Note:** For development, `clangd`, `clang-tidy`, and `clang-format` are recommended for diagnostics and formatting.
+Ensure you have the C++ toolchain from the [root setup](../README.md#project-setup) installed.
 
 ## Running the Code
 
