@@ -32,9 +32,7 @@ compile_commands.json
 *.swp
 *~
 .DS_Store
+.xmake/
 
-# Local overrides
-.mise.local.toml
-mise.local.toml
-
+# Logs
 *.log

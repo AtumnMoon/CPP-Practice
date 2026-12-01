@@ -140,7 +140,7 @@ CompileFlags:
     - -Wnested-externs
     - -Wc23-extensions
   # In case the flags were inferred from a C++ file (e.g. a new file that
-  # Meson has not picked up yet): drop its C++-only flags.
+  # build system has not picked up yet): drop its C++-only flags.
   Remove:
     - -Wold-style-cast
     - -Woverloaded-virtual
